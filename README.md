@@ -43,7 +43,7 @@ LLM应用开发学习路线参考如下：
 
 *   **🛠️ 开箱即练**: 所有example均有完善注释，边学边练。
 
-*   **🌱 持续更新**: 目标是入门到进阶，持续更新。
+*   **🌱 持续更新**: 目标是入门到进阶，持续更新。2026-11 起示例代码已全面升级到 **LangChain 1.x**（`create_agent` + LCEL + LangGraph），旧版 0.x 的 `AgentExecutor`/`LLMChain` 等 API 已淘汰，不再使用。
 
 
 
@@ -54,6 +54,16 @@ LLM应用开发学习路线参考如下：
 ├── data/ # 存放原始数据文件 (如 .pdf, .txt)
 │
 ├── doc/ # 存放学习资料、设计文档、参考链接等 !!!CORE!!!
+│
+├── embedding_example/ # 示例: 直接用 transformers/faiss 做文本(多模态)嵌入与检索评估
+│
+├── fast_agent_example/ # 示例: 一个结构化的 Agent 小项目 (LLM+工具+回调+LLM评估)
+│ ├── agent_creator.py
+│ ├── callbacks/
+│ ├── evaluators/
+│ ├── llms/
+│ ├── tools/
+│ └── main.py
 │
 ├── fast_langchain_example/ 
 │ ├── chains/ # 业务逻辑链的具体实现
@@ -101,10 +111,10 @@ prompt库
 ## 1. 克隆仓库
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
+git clone https://github.com/tataCrayon/LLM-DEV-COOKBOOK.git
 ```
 ## 2. 创建并激活虚拟环境（可选，想快速过一遍则跳过）
-建议使用虚拟环境来隔离项目依赖。
+建议使用虚拟环境来隔离项目依赖。注意：LangChain 1.x 要求 **Python ≥ 3.10**。
 ```
 # Windows
 python -m venv venv
@@ -120,6 +130,10 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
+> 说明：requirements.txt 只列核心 LLM 依赖（可直接 `pip install`）。
+> 嵌入相关的示例（`fast_rag_example/example_embedding_zh.py`、`embedding_example/`、`fast_langchain_example/simple_rag.py`）
+> 还需要 PyTorch 与 sentence-transformers，见 requirements.txt 底部的"嵌入/深度学习可选依赖"说明。
+
 ## 4. 配置环境变量
 
 您需要一个地方存放API密钥等敏感信息，即创建一个`.env`文件。
@@ -127,8 +141,10 @@ pip install -r requirements.txt
 ```bash
 # .env示例文件
 DEEPSEEK_API_KEY="sk-xxx"
-SERPAPI_API_KEY="xxx"
 ```
+
+> 教程中的联网搜索 Agent 使用 DuckDuckGo（免费、无需密钥）。
+> `SERPAPI_API_KEY` 仅 `tests/serp_test.py` 的对比测试需要，可选。
 
 # 📖 如何使用
 

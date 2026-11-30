@@ -4,8 +4,7 @@ from dotenv import load_dotenv
 # LLM 和 LangChain 基础 (保留上下文，尽管在加载器示例中不直接使用)
 from langchain_deepseek import ChatDeepSeek
 from langchain_core.prompts import ChatPromptTemplate
-from langchain.chains import LLMChain  # 如果我们想使用加载的文档，可以用于一个简单的链
-from langchain.memory import ConversationBufferMemory
+from langchain_core.output_parsers import StrOutputParser
 
 # --- 文档加载器 ---
 from langchain_community.document_loaders import TextLoader  # 用于 .txt 文件
@@ -76,15 +75,13 @@ def load_from_text_file():
 
 def load_from_pdf_file():
     print("\n--- 示例 2: 从 .pdf 文件加载 ---")
-    # 对于此示例，你需要一个 PDF 文件。
-    # 假设你在同一目录中有一个名为 "sample.pdf" 的 PDF 文件。
-    # 如果你没有，可以在线下载一个示例 PDF。
-    # 例如，搜索 "dummy pdf" 或 "sample pdf"。
-    pdf_file_path = "sample.pdf"  # 替换为你的 PDF 文件路径
+    # 仓库根目录的 data/sample.pdf 就是为此准备的示例文件
+    pdf_file_path = os.path.join(
+        os.path.dirname(__file__), "..", "..", "data", "sample.pdf")
 
     if not os.path.exists(pdf_file_path):
         print(f"PDF 文件 '{pdf_file_path}' 未找到。跳过 PyPDFLoader 示例。")
-        print("请创建或下载一个 'sample.pdf' 文件并将其放置在脚本的目录中。")
+        print("请创建或下载一个 'sample.pdf' 文件并将其放置在 data/ 目录中。")
         return []
 
     # 初始化 PyPDFLoader
@@ -155,12 +152,10 @@ def use_loaded_document_in_chain(documents):
         ("human", "上下文:\n{context}\n\n问题: {question}")
     ])
 
-    chain = LLMChain(llm=llm, prompt=prompt)
+    # LangChain 1.0 中 LLMChain 已移除，用 LCEL 替代：模板 | 模型 | 解析器
+    chain = prompt | llm | StrOutputParser()
 
     # 示例问题 - 这将高度依赖于你文档的内容
-    # 对于 "my_sample_document.txt":
-    # question = "文档加载器有什么用？"
-    # 对于 PDF 或网页，你会问一个与其内容相关的问题。
     # 对于 Lilian Weng 博客文章示例:
     question = "一个由LLM驱动的自主代理系统的关键组成部分是什么？"
 
@@ -168,18 +163,10 @@ def use_loaded_document_in_chain(documents):
     print(f"上下文 (前 100 个字符): {context_text[:100]}...")
     print(f"问题: {question}")
 
-    # 流式传输响应
-    response_content = ""
+    # 流式传输响应：LCEL 链的 stream 直接产出字符串片段
     print("\nAI 回答:")
-    # chain.stream 会产生包含 'text' 键的字典（对于 LLMChain）
     for chunk in chain.stream({"context": context_text, "question": question}):
-        if 'text' in chunk:
-            print(chunk['text'], end="", flush=True)
-            response_content += chunk['text']
-
-    if not response_content:  # 如果流式传输没有产生预期的结构，则回退
-        result = chain.invoke({"context": context_text, "question": question})
-        print(result['text'])
+        print(chunk, end="", flush=True)
     print("\n--- 链示例结束 ---")
 
 

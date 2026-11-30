@@ -1,4 +1,5 @@
-from langchain.tools import tool
+# @tool 装饰器统一从 langchain_core.tools 导入（1.0 起 langchain.tools 只是转发）
+from langchain_core.tools import tool
 import requests
 from bs4 import BeautifulSoup
 from langchain_community.tools import DuckDuckGoSearchRun

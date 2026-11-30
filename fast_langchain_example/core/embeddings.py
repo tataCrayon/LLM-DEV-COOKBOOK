@@ -1,6 +1,6 @@
 import os
 from langchain_core.documents import Document
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # --- 1. 嵌入 (Embeddings) ---
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -53,7 +53,14 @@ def get_document_chunks(documents_to_split):
 def initialize_embedding_model():
     print("\n--- 步骤 2: 初始化嵌入模型 ---")
     model_name = "BAAI/bge-small-zh-v1.5"
-    model_kwargs = {'device': 'cuda'}
+    # 自动检测：有 NVIDIA GPU 用 cuda，否则退回 cpu（首次跑通推荐 cpu，避免环境问题）
+    try:
+        import torch
+        device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    except ImportError:
+        device = 'cpu'
+    print(f"嵌入模型运行设备: {device}")
+    model_kwargs = {'device': device}
     encode_kwargs = {'normalize_embeddings': True}
 
     try:

@@ -1,4 +1,5 @@
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+# 注意：从 LangChain 0.3 起、1.0 之后，分割器统一从 langchain_text_splitters 包导入
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 text_to_split = """
 RAG的核心思想是开卷考试。您可以把传统的LLM想象成一个“闭卷考试”，它只能根据自己脑海里预先训练好的知识来回答问题。如果问它一个最新的、或者私有的信息，它就会说“我不知道”。

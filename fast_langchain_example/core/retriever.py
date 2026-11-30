@@ -7,7 +7,13 @@ from langchain_core.documents import Document # 如果需要手动创建文档�
 def initialize_embedding_model():
     print("\n--- 初始化嵌入模型 ---")
     model_name = "BAAI/bge-small-zh-v1.5"
-    model_kwargs = {'device': 'cuda'} # 或者 'cuda' 如果 GPU 可用
+    # 自动检测：有 NVIDIA GPU 用 cuda，否则退回 cpu（首次跑通推荐 cpu，避免环境问题）
+    try:
+        import torch
+        device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    except ImportError:
+        device = 'cpu'
+    model_kwargs = {'device': device}
     encode_kwargs = {'normalize_embeddings': True}
     try:
         embeddings = HuggingFaceEmbeddings(
@@ -108,32 +114,14 @@ def use_retriever_from_vector_store(vector_store_instance):
     # 3.4 Retriever with Similarity Score Threshold
     # 只返回相似度得分达到一定阈值的文档。
     # 注意：得分的含义和阈值的设置取决于向量数据库和相似度度量。
-    # Chroma 使用距离（默认 L2），所以得分越小越相似。
-    # LangChain 的 SimilarityThresholdRetriever 是一个更通用的包装器，
-    # 但 VectorStoreRetriever 也可以通过 search_kwargs 来尝试实现。
-    # 对于 Chroma，你可能需要直接用 similarity_search_with_score 然后自己过滤，
-    # 或者看 as_retriever 是否能直接支持 score_threshold。
-    # 更稳妥的方式是使用 `SimilarityThresholdRetriever` 包装一个 `VectorStore`
-    from langchain.retrievers import SelfQueryRetriever # 只是为了展示，下面用一个更简单的
-    from langchain.retrievers import ContextualCompressionRetriever # 只是为了展示
-    # 对于基于得分阈值的检索，通常 VectorStoreRetriever 本身通过 search_kwargs 可能不直接支持 "score_threshold"
-    # 我们通常会用 `similarity_search_with_relevance_scores` (如果可用) 或 `similarity_search_with_score` 然后手动过滤
-    # 或者使用专门的 Retriever 包装器。
-
-    # 让我们演示一个简单的基于 search_kwargs 的 k 和 filter
-    # 如果想用得分阈值，Chroma 的 as_retriever 可能通过 search_type="similarity_score_threshold" 支持，
-    # 或者需要更底层的配置。
-    # LangChain 的 VectorStoreRetriever 文档说明 search_type 可以是 'similarity_score_threshold'
+    # Chroma 返回的 score 是"距离"，越小越相似；LangChain 会把它换算成 0~1 的"相关度分数"，
+    # 分数越大越相似（1 表示完全一致）。所以阈值 0.3 相当宽松，想要严格过滤可以调到 0.7+。
     try:
         retriever_score_thresh = vector_store_instance.as_retriever(
             search_type="similarity_score_threshold",
             search_kwargs={
                 "k": 3,
-                "score_threshold": 0.3 # 这里的 score_threshold 意义取决于 Chroma 的配置和相似度函数
-                                        # 对于 Chroma 默认的 L2 距离，小的表示更相似。
-                                        # 所以 0.3 可能是一个相对严格的（非常相似的）阈值。
-                                        # 如果是余弦相似度，则可能需要 0.8 或更高。
-                                        # 你需要试验这个值。
+                "score_threshold": 0.3
             }
         )
         print(f"\n已创建带相似度得分阈值的 Retriever (k=3, score_threshold=0.3，具体效果依赖 Chroma 配置)。")

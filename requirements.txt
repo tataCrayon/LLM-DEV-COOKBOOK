@@ -1,153 +1,54 @@
-aiohappyeyeballs==2.6.1
-aiohttp==3.11.18
-aiosignal==1.3.2
-annotated-types==0.7.0
-anyio==4.9.0
-asgiref==3.8.1
-attrs==25.3.0
-backoff==2.2.1
-bcrypt==4.3.0
-beautifulsoup4==4.13.4
-build==1.2.2.post1
-cachetools==5.5.2
-certifi==2025.1.31
-charset-normalizer==3.4.1
-chromadb==1.0.12
-click==8.2.1
-colorama==0.4.6
-coloredlogs==15.0.1
-dataclasses-json==0.6.7
-deepseek==1.0.0
-Deprecated==1.2.18
-distro==1.9.0
-durationpy==0.10
-fastapi==0.115.9
-filelock==3.18.0
-flatbuffers==25.2.10
-frozenlist==1.6.0
-fsspec==2025.5.1
-google-auth==2.40.2
-google_search_results==2.4.2
-googleapis-common-protos==1.70.0
-greenlet==3.2.0
-grpcio==1.71.0
-h11==0.14.0
-httpcore==1.0.8
-httptools==0.6.4
-httpx==0.28.1
-httpx-sse==0.4.0
-huggingface-hub==0.32.3
-humanfriendly==10.0
-idna==3.10
-importlib_metadata==8.6.1
-importlib_resources==6.5.2
-Jinja2==3.1.6
-jiter==0.9.0
-joblib==1.5.1
-jsonpatch==1.33
-jsonpointer==3.0.0
-jsonschema==4.24.0
-jsonschema-specifications==2025.4.1
-kubernetes==32.0.1
-langchain==0.3.25
-langchain-chroma==0.2.4
-langchain-community==0.3.22
-langchain-core==0.3.62
-langchain-deepseek-official==0.1.0.post1
-langchain-huggingface==0.2.0
-langchain-openai==0.3.14
-langchain-text-splitters==0.3.8
-langgraph==0.3.31
-langgraph-checkpoint==2.0.24
-langgraph-prebuilt==0.1.8
-langgraph-sdk==0.1.63
-langsmith==0.3.33
-markdown-it-py==3.0.0
-MarkupSafe==3.0.2
-marshmallow==3.26.1
-mdurl==0.1.2
-mmh3==5.1.0
-mpmath==1.3.0
-multidict==6.4.3
-mypy_extensions==1.1.0
-networkx==3.5
-nltk==3.9.1
-numpy==2.2.5
-oauthlib==3.2.2
-onnxruntime==1.22.0
-openai==1.75.0
-opentelemetry-api==1.33.1
-opentelemetry-exporter-otlp-proto-common==1.33.1
-opentelemetry-exporter-otlp-proto-grpc==1.33.1
-opentelemetry-instrumentation==0.54b1
-opentelemetry-instrumentation-asgi==0.54b1
-opentelemetry-instrumentation-fastapi==0.54b1
-opentelemetry-proto==1.33.1
-opentelemetry-sdk==1.33.1
-opentelemetry-semantic-conventions==0.54b1
-opentelemetry-util-http==0.54b1
-orjson==3.10.16
-ormsgpack==1.9.1
-overrides==7.7.0
-packaging==24.2
-pandas==2.3.0
-pillow==11.2.1
-posthog==4.2.0
-propcache==0.3.1
-protobuf==5.29.5
-pyasn1==0.6.1
-pyasn1_modules==0.4.2
-pydantic==2.11.3
-pydantic-settings==2.9.1
-pydantic_core==2.33.1
-Pygments==2.19.1
-pypdf==5.5.0
-PyPika==0.48.9
-pyproject_hooks==1.2.0
-pyreadline3==3.5.4
-python-dateutil==2.9.0.post0
-python-dotenv==1.1.0
-pytz==2025.2
-PyYAML==6.0.2
-referencing==0.36.2
-regex==2024.11.6
-requests==2.32.3
-requests-oauthlib==2.0.0
-requests-toolbelt==1.0.0
-rich==14.0.0
-rpds-py==0.25.1
-rsa==4.9.1
-safetensors==0.5.3
-scikit-learn==1.6.1
-scipy==1.15.3
-sentence-transformers==4.1.0
-setuptools==80.9.0
-shellingham==1.5.4
-six==1.17.0
-sniffio==1.3.1
-soupsieve==2.7
-SQLAlchemy==2.0.40
-starlette==0.45.3
-sympy==1.14.0
-tenacity==9.1.2
-threadpoolctl==3.6.0
-tiktoken==0.9.0
-tokenizers==0.21.1
-torch @ file:///F:/ProgrammingEnvironment/AI/torch-2.7.0%2Bcu128-cp313-cp313-win_amd64.whl#sha256=58c749f52ddc9098155c77d6c74153bb13d8978fd6e1063b5d7b41d4644f5af5
-tqdm==4.67.1
-transformers==4.52.4
-typer==0.16.0
-typing-inspect==0.9.0
-typing-inspection==0.4.0
-typing_extensions==4.13.2
-tzdata==2025.2
-urllib3==2.4.0
-uvicorn==0.34.3
-watchfiles==1.0.5
-websocket-client==1.8.0
-websockets==15.0.1
-wrapt==1.17.2
-xxhash==3.5.0
-yarl==1.20.0
-zipp==3.22.0
-zstandard==0.23.0
+# =====================================================================
+# LLM-Dev-Cookbook 依赖清单
+# 2026-11 升级：示例代码基于 LangChain 1.x（create_agent + LCEL + LangGraph）
+# 只列直接依赖（版本范围），传递依赖交给 pip 自动解析。
+# 要求 Python >= 3.10（LangChain 1.x 的最低版本）。
+# =====================================================================
+
+# ---------- LangChain 1.x 核心 ----------
+langchain>=1.5,<2.0                  # 主框架：create_agent / 消息 / 提示模板 / LCEL
+langchain-text-splitters>=1.2,<2.0   # 文本分割器（1.0 起从主包独立出来）
+langgraph>=1.2,<2.0                  # Agent 的编排内核；记忆（checkpointer）也来自这里
+
+# ---------- 模型与集成 ----------
+langchain-deepseek>=1.2,<2.0         # DeepSeek 官方集成（旧包名 langchain-deepseek-official 已废弃）
+langchain-openai>=1.8,<2.0           # OpenAI 兼容集成（Embeddings 等）
+
+# ---------- RAG / 向量库 ----------
+langchain-chroma>=1.2,<2.0           # Chroma 向量数据库集成
+chromadb>=1.5,<2.0                   # Chroma 本体（本地嵌入式，无需单独起服务）
+
+# ---------- 文档加载与解析 ----------
+# 注意：langchain-community 已进入"停止积极维护(sunset)"状态，
+# 加载器与社区工具当前仍可用；官方长期方向是迁移到各独立集成包。
+langchain-community>=0.4,<0.5
+pypdf>=5.0                           # PyPDFLoader 解析 .pdf
+beautifulsoup4>=4.12                 # WebBaseLoader 解析网页
+
+# ---------- 联网搜索 ----------
+ddgs>=9.0                            # DuckDuckGo 搜索库（免费、无需密钥），供 Agent 教程使用
+
+# ---------- 基础工具 ----------
+python-dotenv>=1.0                   # 从 .env 加载密钥
+requests>=2.31
+numpy>=1.26
+pandas>=2.0
+pydantic>=2.7
+tiktoken>=0.9                        # TokenTextSplitter / token 计数
+
+# =====================================================================
+# 嵌入 / 深度学习（可选组，按需安装）
+# 涉及示例：fast_rag_example/example_embedding_zh.py、fast_rag_example/example_chromadb.py、
+#           embedding_example/、fast_langchain_example/simple_rag.py、core/embeddings.py、core/retriever.py
+# ---------------------------------------------------------------------
+# CPU 版（首次跑通推荐）：
+#   pip install torch sentence-transformers transformers langchain-huggingface
+# GPU (CUDA 12.x) 版请先到 https://pytorch.org/get-started/locally/ 选择命令安装 torch，再装其余。
+# ---------------------------------------------------------------------
+# torch>=2.5                          # 按官网命令安装对应 CUDA/CPU 版本，不要直接 pip 裸装
+# sentence-transformers>=4.0          # bge 系列嵌入模型
+# transformers>=4.50                  # 嵌入模型的底层库
+# langchain-huggingface>=1.3,<2.0     # HuggingFaceEmbeddings 集成
+# torchvision>=0.20                   # 仅 embedding_example 需要
+# faiss-cpu>=1.10                     # 仅 embedding_example 需要（向量检索）
+# =====================================================================

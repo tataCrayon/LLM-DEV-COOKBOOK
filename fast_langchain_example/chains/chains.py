@@ -10,11 +10,18 @@ from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
 # 输出解析器
 from langchain_core.output_parsers import StrOutputParser
 
-# 链条
-from langchain.chains import LLMChain, SimpleSequentialChain, SequentialChain
-
 # 用于传递原始输入或修改字典
 from langchain_core.runnables import RunnablePassthrough
+
+"""
+【LangChain 1.0 重要变化】
+旧版的 LLMChain、SequentialChain、SimpleSequentialChain、ConversationChain 等封装好的"链类"
+在 1.0 中已被移除（连同整个 langchain.chains 模块）。
+现在唯一推荐的链构建方式是 LCEL（LangChain Expression Language）：
+    链 = 提示模板 | 模型 | 输出解析器
+用 "|" 把组件像管道一样串起来，invoke / stream / batch 等接口全部通用。
+下面这个例子演示了"生成标题 -> 基于标题写故事梗概"的两步串联。
+"""
 
 
 
@@ -37,7 +44,7 @@ def create_deepseek_llm():
         raise ValueError("没有ds key")
     return ChatDeepSeek(
         model="deepseek-chat",
-        temperature=1,  # 低温度，更具备确定性
+        temperature=0.7,  # 创作类任务用较高温度，答案更有想象力；要确定性输出可降到 0
         max_tokens=1024,
         timeout=None,
         max_retries=2,
@@ -46,28 +53,29 @@ def create_deepseek_llm():
 
 
 def test_simple_sequential_chain():
-    print("测试简单序列链条")
+    print("测试LCEL串联链（旧 SequentialChain 的替代写法）")
     # step 1:创建生成故事标题的链实例1
     deepseek = create_deepseek_llm()
     title_prompt = ChatPromptTemplate.from_template(
         "你是一位富有想象力的作家。为一个关于“{topic}”的短篇故事写一个引人入胜的标题。"
     )
-    title_chain = title_prompt | deepseek | StrOutputParser()  # 使用LCEL
+    title_chain = title_prompt | deepseek | StrOutputParser()  # LCEL：模板 | 模型 | 解析器
 
     # step 2:创建基于标题写故事情节的链实例2
     synopsis_prompt = ChatPromptTemplate.from_template(
         "你是一位编剧。根据以下标题写一个简短的故事情节（大约100字）：\n标题：{story_title}"
     )
     """
-    SimpleSequentialChain 期望每个链只有一个输入（在第一个链中）和一个输出
-    它会自动将第一个链的输出传递给第二个链的输入（变量名需要匹配或自动推断）
-    如果前一个链的输出是字符串，且后一个链的提示模板只有一个输入变量，它会自动映射
+    旧版用 SimpleSequentialChain 自动把第一个链的输出塞给第二个链；
+    现在显式地用 RunnablePassthrough.assign() 把上游结果"添加"到输入字典里，
+    再用一个 lambda 把字段映射成下一个链需要的输入变量名。
+    数据怎么流动一目了然，这是 LCEL 相比旧链类最大的优点。
     """
     synopsis_chain = synopsis_prompt | deepseek | StrOutputParser()
 
     """
     setp 3:在链之间传递值 使用RunnablePassthrough.assign()
-    
+
     """
     full_chain = RunnablePassthrough.assign(
         story_title_from_llm=title_chain

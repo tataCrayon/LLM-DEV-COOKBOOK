@@ -18,3 +18,8 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+
+# 忽略测试生成的向量库目录（代码里使用不带点号的路径）
+my_rag_db/
+my_chroma_data/
+chroma_db_store/

@@ -3,7 +3,6 @@ from dotenv import load_dotenv
 
 # --- 基础组件 ---
 from langchain_deepseek import ChatDeepSeek
-from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough, RunnableLambda
@@ -38,7 +37,14 @@ def create_deepseek_llm():
 def initialize_embedding_model():
     print("\n--- 初始化嵌入模型 ---")
     model_name = "BAAI/bge-small-zh-v1.5" # 确保这个模型能被下载和加载
-    model_kwargs = {'device': 'cuda'} # 改为 'cpu' 以增加通用性，如果 GPU 可用且配置好，可以改回 'cuda'
+    # 自动检测：有 NVIDIA GPU 用 cuda，否则退回 cpu（首次跑通推荐 cpu，避免环境问题）
+    try:
+        import torch
+        device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    except ImportError:
+        device = 'cpu'
+    print(f"嵌入模型运行设备: {device}")
+    model_kwargs = {'device': device}
     encode_kwargs = {'normalize_embeddings': True}
     try:
         embeddings = HuggingFaceEmbeddings(

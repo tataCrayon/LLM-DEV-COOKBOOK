@@ -4,7 +4,9 @@ import os
 from langchain_core.documents import Document
 
 # --- 文本分割器 ---
-from langchain.text_splitter import (
+# 注意：LangChain 1.0 起旧的 langchain.text_splitter 导入路径已移除，
+# 分割器统一放在独立的 langchain-text-splitters 包中（pip install langchain-text-splitters）
+from langchain_text_splitters import (
     CharacterTextSplitter,
     RecursiveCharacterTextSplitter,
     MarkdownHeaderTextSplitter, # 专门用于 Markdown

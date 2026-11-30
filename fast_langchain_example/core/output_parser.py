@@ -9,10 +9,8 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
 
 # 输出解析器
-from langchain.output_parsers import CommaSeparatedListOutputParser
-
-# 链条
-from langchain.chains import LLMChain, SimpleSequentialChain, SequentialChain
+# 注意：LangChain 1.0 起旧的 langchain.output_parsers 路径已移除，解析器统一在 langchain_core.output_parsers
+from langchain_core.output_parsers import CommaSeparatedListOutputParser
 
 # 1. 加载环境变量
 # 这会从 .env 文件中加载 DEEPSEEK_API_KEY

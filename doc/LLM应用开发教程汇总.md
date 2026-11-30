@@ -165,13 +165,15 @@ LangChain团队的RAG系列视频：[RAG From Scratch](https://www.youtube.com/p
 
 当前框架百花齐放，这里列举两个听到的最多的。
 
-*   **[LangChain 官方文档](https://python.langchain.com/docs/introduction/)**
-    *   **简介**: LangChain是当下最流行的LLM应用开发框架。
+*   **[LangChain 官方文档](https://docs.langchain.com/oss/python/langchain/overview/)**
+    *   **简介**: LangChain是当下最流行的LLM应用开发框架。2025年10月发布的 **v1.0** 是一次大版本重构：Agent 统一由 `create_agent` 构建（LangGraph 内核），旧的 `AgentExecutor`/`LLMChain`/`Memory` 等类已移除。
     *   **定位**: 通用AI应用编排框架。**生态最广**、功能最全、Agent能力最成熟。
+    *   **配套**: [LangGraph 官方文档](https://docs.langchain.com/oss/python/langgraph/overview/)——Agent 的底层编排引擎，可控性和持久化能力更强，值得单独学习。
 
 *   **[LlamaIndex 官方文档](https://docs.llamaindex.ai/en/stable/)**
     *   **简介**: LlamaIndex 是构建基于 LLM 的数据代理的领先框架，使用 LLM 和工作流。
     *   **定位**: 以数据为中心的RAG框架。**RAG能力最深**、数据交互策略最丰富，Agent能力相对较弱、生态广度不及LangChain
+
 
 框架非常多，各有特长。还有一些专于监控、评估的。
 

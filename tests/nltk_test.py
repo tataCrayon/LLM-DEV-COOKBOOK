@@ -1,6 +1,9 @@
 import nltk
-nltk.data.path.append(r'F:\DependencyPackages\llmRepository\nltk_data')
-from langchain.text_splitter import TextSplitter
+import os
+# 本机若已下载 nltk_data，将其加入搜索路径（路径因人而异，不存在则跳过）
+_local_nltk_data = r'F:\DependencyPackages\llmRepository\nltk_data'
+if os.path.exists(_local_nltk_data):
+    nltk.data.path.append(_local_nltk_data)
 
 # 我们的原始文本
 text_to_split = """

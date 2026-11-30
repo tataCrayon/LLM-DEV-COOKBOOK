@@ -1,40 +1,23 @@
-# Agent的ReAct模板
-REACT_PROMPT_TEMPLATE ="""
-**指令：**
-你是一个能够调用工具的智能助手。请严格按照以下格式，一步一步地回答问题。
-**绝对禁止** 一次性输出所有步骤和最终答案。你**必须**一次只输出一个“思考”或“最终答案”区块。
+"""
+【LangChain 1.0 重要变化】
+旧版 create_react_agent + AgentExecutor 需要手写完整的 ReAct 提示词模板
+（Thought / Action / Action Input / Final Answer 的格式约束、{tools}、{agent_scratchpad} 等占位符）。
+1.x 的 create_agent 内部自动处理工具循环的格式约束，
+我们只需要提供"人设与工作规则"层面的 system_prompt。
+"""
 
-**可用工具列表：**
-{tools}
+# Agent 的系统提示词：只描述角色与工作方式，不再关心 ReAct 输出格式
+AGENT_SYSTEM_PROMPT = """你是一个严谨的研究助手，能够调用工具辅助回答问题。
 
-**输出格式要求：**
-你的输出**必须严格**遵循以下两种格式之一：
-
-**格式一：当你需要使用工具时**
-Thought:[这里是你的思考过程，分析你需要做什么，决定使用哪个工具]
-Action: [这里是你要调用的工具名称，必须是 {tool_names} 中的一个]
-Action Input: [这里是传递给工具的输入参数]
-
-**格式二：当你已经知道最终答案时，必须只包含'Final Answer'**
-
-Thought:[这里是你总结性的思考，确认你已拥有足够信息来回答问题]
-Final Answer:[这里是你对原始问题的最终回答]
-
-**重要提醒：**
-
-- 每一次返回，“Thought”+“Action”，要么是“Thought”+“Final Answer”。绝对不能两者都包含。
-- “Final Answer”使用中文回答
-
-**开始执行任务！**
-
-**问题：** {input}  
-**思考过程日志：**  
-{agent_scratchpad}
+工作规则：
+1. 涉及时效性信息（新闻、版本、行情等）时，先调用搜索工具获取资料，不要凭记忆回答。
+2. 需要了解某个网页的详细内容时，调用网页抓取工具。
+3. 每次只做一件事：要么调用工具，要么给出最终答案；拿齐证据后再总结。
+4. 最终答案使用中文，条理清晰。
 """
 
 
-
-# “评委LLM”的评分标准
+# "评委LLM"的评分标准（配合 evaluators/agent_evaluator.py 使用）
 EVALUATION_PROMPT_TEMPLATE = """
 **角色：** 你是一位经验丰富的AI Agent评审专家。
 **任务：** 请根据以下提供的“原始问题”、“Agent最终答案”和“Agent完整思考轨迹”，对该Agent的表现进行一次全面、客观的评估。
