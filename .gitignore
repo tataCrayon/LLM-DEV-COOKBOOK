@@ -1,7 +1,8 @@
-# 忽略.env .vscode .idea
+# 忽略.env .vscode .idea .obsidian（Obsidian 个人配置，不同人不一样）
 .env
 .vscode
 .idea/
+.obsidian/
 
 # 忽略测试db
 .my_rag_db
@@ -14,6 +15,11 @@ venv/
 
 # 忽略Python的缓存目录
 __pycache__/
+.pytest_cache/
+
+# 论文雷达的抓取候选是每日可再生的工作区，不入库；
+# rows-*.json 与 catalog.json 是收录记录，必须入库。
+doc/papers/_inbox/*-candidates.json
 
 # 忽略其他常见的Python生成文件
 *.pyc
@@ -24,3 +30,10 @@ __pycache__/
 my_rag_db/
 my_chroma_data/
 chroma_db_store/
+
+# source-radar 的体检报告（每日可再生，不入库）
+.cache/
+
+# 二维码原图是临时中间产物（含头像/昵称/地区），只入库裁剪后的二维码图
+doc/*-原图.jpg
+doc/*-原图.png
