@@ -10,4 +10,4 @@ results = search.run("What is LangChain?")
 print(results)
 
 # 教程主线的联网搜索 Agent 使用免费的 DuckDuckGo（无需密钥），
-# 见 fast_langchain_example/deepseek_chat.py 与 fast_agent_example/tools/web_tools.py。
+# 见 examples/fast_langchain_example/deepseek_chat.py 与 examples/fast_agent_example/tools/web_tools.py。

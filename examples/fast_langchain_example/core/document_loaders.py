@@ -76,8 +76,9 @@ def load_from_text_file():
 def load_from_pdf_file():
     print("\n--- 示例 2: 从 .pdf 文件加载 ---")
     # 仓库根目录的 data/sample.pdf 就是为此准备的示例文件
+    # 本文件在 examples/fast_langchain_example/core/，所以向上四级才到仓库根
     pdf_file_path = os.path.join(
-        os.path.dirname(__file__), "..", "..", "data", "sample.pdf")
+        os.path.dirname(__file__), "..", "..", "..", "data", "sample.pdf")
 
     if not os.path.exists(pdf_file_path):
         print(f"PDF 文件 '{pdf_file_path}' 未找到。跳过 PyPDFLoader 示例。")

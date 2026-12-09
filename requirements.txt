@@ -38,8 +38,10 @@ tiktoken>=0.9                        # TokenTextSplitter / token 计数
 
 # =====================================================================
 # 嵌入 / 深度学习（可选组，按需安装）
-# 涉及示例：fast_rag_example/example_embedding_zh.py、fast_rag_example/example_chromadb.py、
-#           embedding_example/、fast_langchain_example/simple_rag.py、core/embeddings.py、core/retriever.py
+# 涉及示例（均在 examples/ 下）：examples/fast_rag_example/example_embedding_zh.py、
+#           examples/fast_rag_example/example_chromadb.py、examples/embedding_example/、
+#           examples/fast_langchain_example/simple_rag.py、
+#           examples/fast_langchain_example/core/embeddings.py、examples/fast_langchain_example/core/retriever.py
 # ---------------------------------------------------------------------
 # CPU 版（首次跑通推荐）：
 #   pip install torch sentence-transformers transformers langchain-huggingface
@@ -49,6 +51,6 @@ tiktoken>=0.9                        # TokenTextSplitter / token 计数
 # sentence-transformers>=4.0          # bge 系列嵌入模型
 # transformers>=4.50                  # 嵌入模型的底层库
 # langchain-huggingface>=1.3,<2.0     # HuggingFaceEmbeddings 集成
-# torchvision>=0.20                   # 仅 embedding_example 需要
-# faiss-cpu>=1.10                     # 仅 embedding_example 需要（向量检索）
+# torchvision>=0.20                   # 仅 examples/embedding_example 需要
+# faiss-cpu>=1.10                     # 仅 examples/embedding_example 需要（向量检索）
 # =====================================================================
