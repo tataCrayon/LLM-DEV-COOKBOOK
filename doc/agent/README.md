@@ -1,6 +1,8 @@
 # Agent 系列学习文章
 
-面向 **AI Agent 应用架构师** 的系统性学习路线。从第一性原理出发、从实际问题出发，逐篇深入。共 10 模块、54 篇深度长文，覆盖从基础认知到生产工程、从单 Agent 到 Multi-Agent、从安全合规到前沿方向的全栈认知。
+面向 **AI Agent 应用架构师** 的系统性学习路线。从第一性原理出发、从实际问题出发，逐篇深入。共 10 模块、**52 篇正文**（规划编号 54 个，其中 4.1 与 10.1 是别名，正文即 2.2 与 2.3），覆盖从基础认知到生产工程、从单 Agent 到 Multi-Agent、从安全合规到前沿方向的全栈认知。
+
+> 想知道这套系列**没讲什么**（多模态、微调实操、端到端实战、数据链路、前端实现），先看 [覆盖边界](./覆盖边界.md)——省得在 52 篇里找一个不存在的东西。
 
 ## 学习路线总览
 
@@ -69,7 +71,7 @@
 
 | # | 文章标题 | 状态 |
 |---|---|---|
-| 4.1 | [Loop Engineering 完整体系（含 Ralph Loop、5+1 Building Blocks）](./2.2-Harness-Engineering与Loop-Engineering.md) | ✅ 已完成 |
+| 4.1 | [Loop Engineering 完整体系（含 Ralph Loop、5+1 Building Blocks）](./2.2-Harness-Engineering与Loop-Engineering.md) | ✅ 别名 → 2.2 |
 | 4.2 | [Workspace 四原语与预算策略设计](./4.2-Workspace四原语与预算策略.md) | ✅ 已完成 |
 | 4.3 | [工业级 Loop 实现对比：Codex /goal vs Claude Code /loop vs Devin](./4.3-工业级Loop实现对比.md) | ✅ 已完成 |
 | 4.4 | [Loop 治理：Verification Burden / Comprehension Debt / Token Economics](./4.4-Loop治理.md) | ✅ 已完成 |
@@ -154,7 +156,7 @@
 
 | # | 文章标题 | 状态 |
 |---|---|---|
-| 10.1 | [递归自改进（Recursive Self-Improvement）](./2.3-Agent隔离技术与递归自改进.md) | ✅ 已完成 |
+| 10.1 | [递归自改进（Recursive Self-Improvement）](./2.3-Agent隔离技术与递归自改进.md) | ✅ 别名 → 2.3 |
 | 10.2 | [World Models 在 Agent 中的角色](./10.2-World-Models.md) | ✅ 已完成 |
 | 10.3 | [Agent-to-Agent 经济与 A2A 协议](./10.3-A2A协议与Agent经济.md) | ✅ 已完成 |
 | 10.4 | [OS-level Agent / Computer Use / Desktop Agent](./10.4-OS-level-Agent.md) | ✅ 已完成 |

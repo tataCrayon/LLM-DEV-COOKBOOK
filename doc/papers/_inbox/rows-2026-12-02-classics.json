@@ -1,0 +1,163 @@
+[
+ {
+  "id": "2210.03629",
+  "date": "2022-10-06",
+  "type": "basics",
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "conclusion": "它回答了一个当时没人拆开的问题：推理（CoT）和行动（调用工具、与环境交互）一直被当成两件事研究。ReAct 让模型交替生成推理轨迹和任务动作——推理负责归纳、跟踪、更新计划和处理异常，动作负责从知识库或环境取回新信息。落地影响是定义了今天几乎所有 Agent 骨架的基本形状：思考-行动-观察的循环，以及在轨迹里显式写出「我要做什么、观察到什么」，而不是让模型一步给出结论。"
+ },
+ {
+  "id": "2303.11366",
+  "date": "2023-03-20",
+  "type": "basics",
+  "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+  "conclusion": "Agent 很难从试错里快速改进，而传统 RL 需要大量样本和昂贵的微调。Reflexion 的做法是不动权重、只用语言反馈：agent 把任务反馈转成一段自我反思，存进情景记忆，下一轮靠这段文字改变决策。落地意义在于它给出了「不训练也能让 agent 变强」的最小闭环——今天很多系统的失败重试、经验回写、教训库，本质都是这条路线的工程化。"
+ },
+ {
+  "id": "2310.04406",
+  "date": "2023-10-06",
+  "type": "basics",
+  "title": "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models",
+  "conclusion": "把 MCTS 搬进语言 agent：在推理-行动的空间上做树搜索，用 LM 自身当价值函数，配合自我反思做探索与回溯。它回答的是「单条链式执行会走偏，能不能搜索」这个问题——允许多次尝试、允许走错后回退。落地启示是「多试几条路径再选」在推理型 agent 上确实优于单链，代价是算力；这一条与后来的 test-time scaling 研究是同一条线上的两端。"
+ },
+ {
+  "id": "2305.10601",
+  "date": "2023-05-17",
+  "type": "basics",
+  "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+  "conclusion": "指出 token 级从左到右解码在需要前瞻、探索、早期决策权重很高的任务上会失效。ToT 让模型在「思维」这一级上展开多分支，可以在中间步骤停下来评估、回退、再选路径，把推理变成搜索问题。落地价值在于它是「让模型先列方案再决策」的原始依据，也是后来所有 planner 型 agent 的上游——把决策点从一次生成拆成多次可评估的选择。"
+ },
+ {
+  "id": "2305.16291",
+  "date": "2023-05-25",
+  "type": "basics",
+  "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+  "conclusion": "在 Minecraft 里做终身学习 agent，三个部件：自动课程（持续生成有挑战的目标）、可增长的技能库（把行为写成可执行代码并复用）、迭代提示（吃环境反馈、执行错误和自检来改代码）。它证明的关键一点是「技能以可执行代码形式沉淀下来，就能越用越多」，且全靠黑盒调用 GPT-4、不微调。落地启示直指今天 Skill / 工具库的设计：能力应该沉淀成可检索、可组合、可执行的资产。"
+ },
+ {
+  "id": "2402.01030",
+  "date": "2024-02-01",
+  "type": "basics",
+  "title": "Executable Code Actions Elicit Better LLM Agents",
+  "conclusion": "主流 agent 用 JSON 或文本描述动作，动作空间被预定义工具限死，也无法在一次动作里组合多个工具。CodeAct 直接把动作统一成可执行的 Python 代码，配合解释器执行、并根据新观察在多轮里动态修正或发起新动作。它回答的是「动作空间该怎么设计」——用一门通用语言当动作空间，表达力和组合性都更高；这也是后来 code-as-action 系列与代码解释器型 agent 的理论起点。"
+ },
+ {
+  "id": "2302.04761",
+  "date": "2023-02-09",
+  "type": "tool",
+  "title": "Toolformer: Language Models Can Teach themselves to Use Tools",
+  "conclusion": "模型能靠几个例子学会任务，却在算术、事实查询这类简单功能上翻车，而这些恰恰是更小的专用工具擅长的。Toolformer 让模型自监督地学会决定调哪个 API、什么时候调、传什么参数、怎么把结果并入后续预测，每个 API 只需少量示范。落地意义是把「什么时候该用工具」从提示词工程变成了可学习的能力，是工具调用训练侧的开山工作。"
+ },
+ {
+  "id": "2307.16789",
+  "date": "2023-07-31",
+  "type": "tool",
+  "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+  "conclusion": "开源模型在工具使用上明显落后于闭源模型，根源是指令微调集中在基础语言任务、忽视了工具域。ToolLLM 是一套覆盖数据构造、模型训练、评估的通用框架：用 ChatGPT 自动造出 ToolBench 指令微调数据，覆盖 16000+ 真实 API，并配套评估方法。落地意义在于它把工具使用从「提示技巧」变成了有数据集、有训练配方、有评测的工程问题。"
+ },
+ {
+  "id": "2308.08155",
+  "date": "2023-08-16",
+  "type": "multi-agent",
+  "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+  "conclusion": "把多 Agent 应用的基础设施定义在「可定制、可对话的 agent 之间互相对话」上：每个 agent 可以是 LLM、人、工具的组合，交互行为可以用自然语言也可以用代码来编排。它回答的是「多 agent 系统该怎么搭」这个基础设施问题——不是指定一种拓扑，而是提供可编程的对话原语。落地影响是 2023–2025 年多 agent 框架的主流抽象，以及后来对「对话即编排」这个选择的持续争论。"
+ },
+ {
+  "id": "2503.13657",
+  "date": "2025-03-17",
+  "type": "multi-agent",
+  "title": "Why Do Multi-Agent LLM Systems Fail?",
+  "conclusion": "多 Agent 系统被大量采用，但在主流 benchmark 上的增益往往很小，而没人系统解释过为什么。作者收集 7 个流行 MAS 框架的 1600+ 条标注轨迹（MAST-Data），用严格分析构建出第一个 MAS 失败分类学（MAST），把失败模式归到系统设计与协作层面，而不是笼统的「模型不行」。落地价值在于它给了上线前的一次自检清单：先按 MAST 的失败类别检查你的拓扑，再谈调模型。"
+ },
+ {
+  "id": "2310.08560",
+  "date": "2023-10-12",
+  "type": "memory",
+  "title": "MemGPT: Towards LLMs as Operating Systems",
+  "conclusion": "上下文窗口限制了长对话与长文档分析。MemGPT 借操作系统的分层存储思想提出「虚拟上下文管理」：在快慢两级记忆之间搬运数据，让模型在有限窗口里表现得像拥有更大内存，并用中断来管理模型与用户之间的控制流。落地意义是它定义了长期记忆系统的标准形态——不是「更大的窗口」，而是「分层的记忆加上主动的换入换出」。"
+ },
+ {
+  "id": "2310.11511",
+  "date": "2023-10-17",
+  "type": "memory",
+  "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+  "conclusion": "RAG 的通病是不管检索是否必要、段落是否相关，都固定取若干篇塞进去，这会降低模型的通用性甚至引入错误。Self-RAG 让模型自己决定何时检索、并对检索到的内容和自己的生成做自我评判（是否相关、是否有支撑），用反思标记驱动流程。落地启示：检索应该是一个由 agent 判断的决策，而不是流水线上固定的一步——今天 agentic RAG 的「反思-重检」循环就是这条路的延伸。"
+ },
+ {
+  "id": "2404.16130",
+  "date": "2024-04-24",
+  "type": "memory",
+  "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+  "conclusion": "标准 RAG 在「整个语料讲什么主题」这类全局问题上会失效，因为这本质是查询聚焦的摘要任务而不是检索任务；而既有的摘要方法又扩展不到 RAG 语料的量级。GraphRAG 先用 LLM 抽出实体与关系建图、做社区检测并生成分层摘要，查询时按社区粒度取用。落地价值在于它把「局部事实问答」和「全局主题概览」这两类需求分开处理，是企业知识库最常被问到的那类问题的标准解。"
+ },
+ {
+  "id": "2502.12110",
+  "date": "2025-02-17",
+  "type": "memory",
+  "title": "A-MEM: Agentic Memory for LLM Agents",
+  "conclusion": "现有 agent 记忆系统多停在「能存能取」，缺组织能力，结构固定也难以跨任务适配。A-MEM 按 Zettelkasten 卡片盒方法做动态索引与链接：新记忆进来时自动生成结构化属性并与既有记忆建立关联，形成可演化的知识网络。落地意义是把记忆从「向量库 + top-k」推进到「agent 自己维护的知识结构」，代价是需要额外的组织调用与一致性维护。"
+ },
+ {
+  "id": "2501.09136",
+  "date": "2025-01-15",
+  "type": "memory",
+  "title": "Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG",
+  "conclusion": "传统 RAG 是静态工作流，缺少多步推理与复杂任务管理所需的适应性。这篇综述把 Agentic RAG 定义为把自主 agent 能力嵌入检索流程，并系统整理了路由、多源、反思、多 agent 协作等范式谱系。落地价值在于它是这个方向的目录式参考——做 RAG 架构选型时可以先按它的分类定位自己在哪一格，再决定要不要往 agentic 走。"
+ },
+ {
+  "id": "2310.06770",
+  "date": "2023-10-10",
+  "type": "eval",
+  "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+  "conclusion": "为了评测下一代模型，需要一个真实、可持续、足够难的软件工程测试床。SWE-bench 收集 12 个流行 Python 仓库的 2294 个真实 issue 及其对应 PR，要求模型读代码库加 issue 描述后改动代码通过测试。它定义了「用真实 issue 而不是人造函数题」来评测 coding agent 的范式，也是今天所有 coding agent 榜单（含 Verified 变体）的父本；落地含义是这类评测天然奖励会读仓库、会跑测试、会多步调试的系统。"
+ },
+ {
+  "id": "2307.13854",
+  "date": "2023-07-25",
+  "type": "eval",
+  "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+  "conclusion": "此前的 web agent 多在简化合成环境里训练和评测，与真实网站脱节。WebArena 搭了一个可复现的环境：四个常见域的完整可用网站（电商、社交论坛、协同开发、内容管理），并配上地图、用户手册等外部知识库，任务由人写、用功能正确性判分。落地意义是它把「网页 agent」的评测从玩具任务推到了可复现的真实任务，同时立下了一个到现在都没被彻底解决的门槛。"
+ },
+ {
+  "id": "2404.07972",
+  "date": "2024-04-11",
+  "type": "eval",
+  "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+  "conclusion": "现有 benchmark 要么没有可交互环境，要么局限在单个应用或领域，反映不出真实电脑使用的复杂与多样。OSWorld 是第一个可扩展的真实计算机环境，支持 Ubuntu/Windows/macOS 上的任务搭建、执行式评测与交互学习，任务覆盖多应用协同与跨文件操作。落地价值在于 computer-use 类 agent 有了统一的真机评测基准，也是「用执行结果而不是截图相似度打分」的代表。"
+ },
+ {
+  "id": "2406.12045",
+  "date": "2024-06-17",
+  "type": "eval",
+  "title": "tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+  "conclusion": "已有 benchmark 不测 agent 与用户的交互，也不测它是否遵守领域规则，而这两件事是能否上生产的关键。τ-bench 让用户（由 LLM 扮演）与持有领域 API 和策略文档的 agent 做动态对话，用对话结束时的数据库状态与目标状态比对来判分，并提出 pass^k 衡量多次试验下的可靠性。落地启示很直接：单次成功没用，要问「同一任务连做 k 次成功几次」——这是生产可用性的真实口径。"
+ },
+ {
+  "id": "2306.05685",
+  "date": "2023-06-09",
+  "type": "eval",
+  "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+  "conclusion": "开放式对话没法靠传统 benchmark 评，用强模型当裁判是关键解法，但没人系统查过它靠不靠谱。这篇把 LLM-as-a-judge 的位置偏见、冗长偏好、自我增强偏见和推理能力局限逐条量化，并给出缓解办法；同时用 MT-bench（多轮题集）与 Chatbot Arena（众包对战）验证强裁判与人类偏好的一致性。落地价值在于它是「用模型评模型」这件事的合法性依据与已知缺陷清单，写评测提示词前该先看它。"
+ },
+ {
+  "id": "2501.12948",
+  "date": "2025-01-22",
+  "type": "training",
+  "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+  "conclusion": "推理能力此前高度依赖大量人工标注的推理轨迹。DeepSeek-R1 证明纯强化学习即可激励出推理能力，无需人类标注推理路径，并且在训练中自发涌现出自我反思、验证、动态调整策略等高级模式。落地意义有两层：一是推理模型不再需要昂贵的标注流水线；二是「模型自己涌现出的反思行为」为 agent 的自检循环提供了模型侧依据。"
+ },
+ {
+  "id": "2504.11536",
+  "date": "2025-04-15",
+  "type": "training",
+  "title": "ReTool: Reinforcement Learning for Strategic Tool Use in LLMs",
+  "conclusion": "用 RL 训出来的推理模型在纯文本推理上很强，但遇到几何、精确计算、复杂方程时明显不如代码解释器。ReTool 把工具集成进长链条推理：在自然语言推理过程中动态插入实时代码执行，并用一套自动化 RL 范式在多轮实时执行的 rollout 上教学「什么时候调、怎么调」。落地价值是它给出了「推理模型 + 工具」的训练侧答案，而工程侧的对应问题——何时把工具交给推理链——也因此有了依据。"
+ },
+ {
+  "id": "2506.02153",
+  "date": "2025-06-02",
+  "type": "training",
+  "title": "Small Language Models are the Future of Agentic AI",
+  "conclusion": "这是篇 position paper，论点很具体：agentic 系统里大量调用是少数几类专门任务的高频重复，几乎不需要通用对话能力，而大模型在这些场合既贵又过度。作者从 SLM 当前能力、agent 系统的常见架构、部署经济学三个角度论证小模型更合适。落地价值不在技术细节而在预算分配：先把 agent 的调用按「重复度高、任务窄」筛出来下沉到小模型，剩下的才配大模型——这是成本工程最直接的一刀。"
+ }
+]

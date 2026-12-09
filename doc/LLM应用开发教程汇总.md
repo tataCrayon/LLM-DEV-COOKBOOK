@@ -3,6 +3,8 @@
 致力于帮助你我成为LLM应用开发工程师的教程汇总。  
 >网上优秀的视频特别多，只是我不爱看视频，所以视频资源列举的比较少。
 
+> **📄 配套目录**：[论文雷达·推荐论文目录](papers/README.md)（Agent 方向论文，每篇一张卡片） ｜ [好文收录](好文收录.md)（官方博客/Wiki/教程短名单） ｜ [学习相关工作流](workflows/README.md) ｜ [可跑 demo](../examples/README.md)（快速入门，先跑起来看效果）
+
 ---
 
 ## 1️⃣Python
@@ -179,7 +181,7 @@ Prompt Engineering 已经从"调话术"演进为"上下文工程"（Context Engi
 ## 4️⃣RAG
 
 RAG（Retrieval-Augmented Generation）是 LLM 应用最重要的"事实落地"手段。从 Naive RAG 到 Agentic RAG，工程深度堪比 Agent 系列——分块、检索、重排、评估每一层都是独立学科。
-> 详细的 RAG 系列学习文章正在筹备中，建成后将放在 [doc/rag/](./rag/) 目录。
+> RAG 目前没有独立的系列目录。系统性的 RAG 工程内容在 [Agent 系列 · 5.2 RAG 工程深水区](agent/5.2-RAG工程深水区.md) 与 [5.1 Agent 记忆体系分类](agent/5.1-Agent记忆体系分类.md)，本篇只做资源索引。
 
 ### 核心必读（按优先级排序）
 
@@ -368,6 +370,25 @@ Agent 是当前 LLM 应用开发最重要的方向。从单次调用到自治系
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)：解释长上下文处理的挑战，”为什么要把任务拆分”的理论依据。
 - [Google A2A: Agent-to-Agent Protocol](https://google.github.io/A2A/)：Agent 间通信的开放协议。
 - [HumanLayer](https://humanlayer.dev/)：”It's not a model problem. It's a configuration problem.” 人机协作层。
+
+### Agent 方向论文（持续收录）
+
+论文不按"读了没"收录，按**它改变了哪个工程决定**收录。每行写清「解决了什么问题 / 用了什么方法 / 对落地有什么用」，分九类、组内时间倒序。完整目录见 [论文雷达](papers/README.md)（目前 39 篇：基础范式 / 脚手架与循环 / 上下文工程 / 工具与协议 / 多 Agent / 记忆与 RAG / 评估与基准 / 安全与可控 / 训练与推理）。
+
+几条值得先看的：
+
+- **[Model or Scaffold?](https://arxiv.org/abs/2611.41619)**（2026-11-30，脚手架与循环）
+  排行榜只报一个 resolve rate，答不出"这分是模型的还是脚手架的"。用交叉分类题目反应模型做方差划分：模型占能力方差 **81%–91%，脚手架只占 5%–14%**；顺带给出"25 题顶全量榜单（相关 0.98）"的省钱评测法。
+
+- **[Everything Is a Commit: git-harness](https://arxiv.org/abs/2611.40368)**（2026-11-30，脚手架与循环）
+  生产级 harness 会各自重造五套版本控制的局部（会话树/快照/压缩/子 agent 工作区/记忆目录），五套存储导致回滚文件时对话历史错位。统一成隔离 namespace 的不可变 Git 对象后，换来会话与代码的原子回滚；89 题上性能与基线打平，Git 开销中位 0.55%。
+
+- **[The Art of Scaling Test-Time Compute](https://arxiv.org/abs/2512.02008)**（2025-12-01，训练与推理）
+  把 first-finish / last-finish / beam search 放在同一刻度上比（300 亿 token、8 个开源模型）。结论：没有通用最优策略，最优策略随预算三段迁移（低→最短，中→束搜索，高→多数投票）；**给定模型类型下，最优 TTS 性能随算力预算单调上升**。
+
+- **[Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657)**（2025-03-17，多 Agent）
+  多 Agent 增益常常很小而没人解释过为什么。作者用 7 个框架的 1600+ 条轨迹建出第一个失败分类学（MAST），把失败归到系统设计与协作层面而不是笼统的"模型不行"，可以直接当上线前自检清单。
+
 ---
 
 ## 6️⃣框架
